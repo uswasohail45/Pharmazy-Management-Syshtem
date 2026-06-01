@@ -1,0 +1,200 @@
+/* --- Root Colors & Variables --- */
+:root {
+    --primary-red: #d32f2f;
+    --dark-red: #b71c1c;
+    --soft-red: #ffebee;
+    --success-green: #2e7d32;
+    --text-main: #2c3e50;
+    --text-muted: #7f8c8d;
+    --bg-light: #fdfdfd;
+    --white: #ffffff;
+    --shadow: 0 8px 30px rgba(0,0,0,0.05);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    color: var(--text-main);
+}
+
+/* --- Navigation Bar --- */
+.nav {
+    background: var(--primary-red);
+    color: white;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav h2 { margin: 0; font-weight: 600; }
+
+/* --- Search & Filter Header --- */
+.shop-header {
+    background: var(--white);
+    padding: 2rem 5%;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.shop-header input, .shop-header select {
+    padding: 12px 15px;
+    border: 1px solid #dfe6e9;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.3s;
+}
+
+.shop-header input:focus { border-color: var(--primary-red); }
+
+/* --- Product Cards Grid --- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 3rem 5%;
+}
+
+
+
+.product-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    border: 1px solid #edf2f7;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(211, 47, 47, 0.1);
+}
+
+.product-card h3 { margin: 10px 0 5px 0; font-size: 1.2rem; }
+.product-card p { color: var(--text-muted); margin-bottom: 15px; font-size: 0.9rem; }
+
+.price-tag {
+    font-size: 1.6rem;
+    color: var(--primary-red);
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.stock-indicator {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+/* --- Cart Panel --- */
+.cart-panel {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 380px;
+    height: 100%;
+    background: var(--white);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+    padding: 2rem;
+    display: none;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.cart-item-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--primary-red);
+}
+
+/* --- History Section --- */
+.history-container {
+    padding: 2rem 5%;
+    background: var(--white);
+    margin: 2rem 5%;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+}
+
+.history-table th {
+    text-align: left;
+    padding: 15px;
+    background: #f8f9fa;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.history-table td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+}
+
+/* --- Buttons --- */
+.btn {
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-red { background: var(--primary-red); color: white; width: 100%; }
+.btn-red:hover { background: var(--dark-red); }
+.btn-red:disabled { background: #dcdde1; cursor: not-allowed; }
+
+.btn-outline { background: transparent; border: 1.5px solid white; color: white; }
+.btn-outline:hover { background: white; color: var(--primary-red); }
+
+/* --- Notifications --- */
+.notification {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    padding: 18px 30px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 500;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    z-index: 9999;
+}
+.success { background: var(--success-green); }
+.error { background: var(--primary-red); }
+
+.cart-item-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 5px solid var(--primary-red);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.cart-item-card button:hover:not(:disabled) {
+    background-color: #eee;
+    border-radius: 4px;
+}

@@ -1,0 +1,6 @@
+basit,0,customer
+admin,admin123,admin
+
+wajid,0,customer
+saeed,123,customer
+uswa,12345678,customer
